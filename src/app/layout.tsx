@@ -58,7 +58,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-alabaster text-ink antialiased transition-colors duration-200 selection:bg-teal-academic/20 selection:text-teal-academic">
+      <body className="bg-alabaster text-ink antialiased selection:bg-teal-academic/20 selection:text-teal-academic">
         {children}
       </body>
     </html>
