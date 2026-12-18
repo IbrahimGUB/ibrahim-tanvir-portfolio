@@ -220,7 +220,7 @@ export default async function OpenGraphImage() {
                 }}
               >
                 <span>ibrahim-2023318326@cs.du.ac.bd</span>
-                <span style={{ color: '#0F766E' }}>ibrahim-tanvir-portfolio-zeta.vercel.app</span>
+                <span style={{ color: '#0F766E' }}>ibrahimtanvir.vercel.app</span>
               </div>
             </div>
           </div>
