@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Ibrahim Tanvir — Computer Science Researcher (CSEDU)',
   description:
-    'MS (by Research) Student at the University of Dhaka (CSEDU). Researching Aerial Edge Computing, Edge-Cloud Computing, Federated Learning (IoMT), Multi-Agent Reinforcement Learning, and Differential Privacy · Best Paper Award IEEE STI 2024.',
+    'MS (by Research) Student at the University of Dhaka (CSEDU). Researching Aerial Edge Computing, Multi-UAV Networks, Federated Learning (IoMT), Multi-Agent RL, and Differential Privacy · Best Paper Award IEEE STI 2024.',
   openGraph: {
     title: 'Ibrahim Tanvir — Computer Science Researcher (CSEDU)',
     description:
-      'MS (by Research) Student at the University of Dhaka (CSEDU) · IoMT, Federated Learning, Edge-Cloud Computing, Multi-Agent RL & Differential Privacy · Best Paper Award IEEE STI 2024.',
+      'MS (by Research) Student at the University of Dhaka (CSEDU) · Aerial Edge Computing, Multi-UAV Networks, Federated Learning (IoMT), Multi-Agent RL & Differential Privacy · Best Paper Award IEEE STI 2024.',
     url: SITE_URL,
     siteName: 'Ibrahim Tanvir — Academic Portfolio & CV',
     locale: 'en_US',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Ibrahim Tanvir — Computer Science Researcher (CSEDU)',
     description:
-      'MS (by Research) Student at the University of Dhaka (CSEDU) · IoMT, Federated Learning, Edge-Cloud Computing, Multi-Agent RL & Differential Privacy.',
+      'MS (by Research) Student at the University of Dhaka (CSEDU) · Aerial Edge Computing, Multi-UAV Networks, Federated Learning (IoMT) & Differential Privacy.',
   },
 };
 

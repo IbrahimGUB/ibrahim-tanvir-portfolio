@@ -141,7 +141,7 @@ export default async function OpenGraphImage() {
                   display: 'flex',
                 }}
               >
-                IoMT · Federated Learning · Edge-Cloud Computing · Multi-Agent RL · Differential Privacy
+                Aerial Edge Computing · Multi-UAV Networks · Federated Learning (IoMT) · Multi-Agent RL · Differential Privacy
               </div>
             </div>
 
