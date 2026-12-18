@@ -284,22 +284,21 @@ export default async function OpenGraphImage() {
               />
             </div>
 
-            {/* Dossier Metrics Footer */}
+            {/* Dossier Caption */}
             <div
               style={{
                 display: 'flex',
-                justifyContent: 'space-between',
+                justifyContent: 'center',
                 alignItems: 'center',
                 paddingTop: '20px',
                 fontFamily: 'JetBrains Mono',
-                fontSize: '22px',
+                fontSize: '24px',
                 fontWeight: 500,
-                color: '#18181B',
+                letterSpacing: '0.08em',
+                color: '#52525B',
               }}
             >
-              <span>M.S. 3.67 / 4.00</span>
-              <span style={{ color: '#E5E7EB' }}>|</span>
-              <span>B.SC. 3.83 / 4.00</span>
+              CS RESEARCHER · DHAKA
             </div>
           </div>
         </div>
