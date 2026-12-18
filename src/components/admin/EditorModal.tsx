@@ -37,7 +37,7 @@ export const EditorModal: React.FC<EditorModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm dark:bg-black/70"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -75,7 +75,7 @@ export const EditorModal: React.FC<EditorModalProps> = ({
           <button
             type="submit"
             disabled={busy}
-            className="rounded-md bg-teal-academic px-4 py-2 font-mono text-xs font-medium text-white transition-colors hover:bg-teal-academic/90 disabled:opacity-60"
+            className="rounded-md bg-teal-solid px-4 py-2 font-mono text-xs font-medium text-white transition-colors hover:bg-teal-solid/90 disabled:opacity-60"
           >
             {busy ? 'Saving...' : submitLabel}
           </button>

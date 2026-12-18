@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -19,10 +20,12 @@ const config: Config = {
         teal: {
           academic: 'var(--accent-primary)',
           soft: 'var(--accent-primary-soft)',
+          solid: 'var(--accent-solid)',
         },
         terracotta: {
           award: 'var(--accent-secondary)',
           soft: 'var(--accent-secondary-soft)',
+          solid: 'var(--accent-secondary-solid)',
         },
       },
       fontFamily: {

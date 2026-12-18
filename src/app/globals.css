@@ -8,13 +8,32 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --bg-primary: #FAF9F6;
   --bg-surface: #FFFFFF;
+  --bg-nav: rgba(250, 249, 246, 0.86);
   --text-primary: #18181B;
   --text-secondary: #52525B;
   --border-hairline: #E5E7EB;
   --accent-primary: #0F766E;
   --accent-primary-soft: rgba(15, 118, 110, 0.08);
+  --accent-solid: #0F766E;
   --accent-secondary: #B45309;
   --accent-secondary-soft: rgba(180, 83, 9, 0.08);
+  --accent-secondary-solid: #B45309;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-primary: #111211;
+  --bg-surface: #181A19;
+  --bg-nav: rgba(17, 18, 17, 0.86);
+  --text-primary: #F4F4F0;
+  --text-secondary: #A1A1AA;
+  --border-hairline: #272A28;
+  --accent-primary: #2DD4BF;
+  --accent-primary-soft: rgba(45, 212, 191, 0.12);
+  --accent-solid: #0F766E;
+  --accent-secondary: #F59E0B;
+  --accent-secondary-soft: rgba(245, 158, 11, 0.12);
+  --accent-secondary-solid: #B45309;
 }
 
 @layer base {
@@ -73,18 +92,28 @@
   color: #52525B;
 }
 
+html.dark .cv-placeholder {
+  border-color: #3F3F46;
+  background-color: #202322;
+  color: #A1A1AA;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF9F6;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
   background: #D4D4D8;
   border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #3F3F46;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -95,6 +124,17 @@
   @page {
     size: A4 portrait;
     margin: 14mm 15mm;
+  }
+
+  :root,
+  html.dark {
+    --bg-primary: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --text-primary: #18181B;
+    --text-secondary: #52525B;
+    --border-hairline: #E5E7EB;
+    --accent-primary: #0F766E;
+    --accent-secondary: #B45309;
   }
 
   body {

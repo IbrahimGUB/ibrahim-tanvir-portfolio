@@ -28,6 +28,7 @@ import {
   User,
 } from 'lucide-react';
 import { EditorModal } from '@/components/admin/EditorModal';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import type {
   ContactMessage,
@@ -340,6 +341,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Link
               href="/"
               target="_blank"
@@ -392,7 +394,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onClick={() => setActiveTab(item.id)}
                     className={`flex shrink-0 items-center justify-between gap-2 rounded-md border px-3 py-2 text-left text-xs font-medium transition-all ${
                       active
-                        ? 'border-teal-academic bg-teal-academic text-white shadow-hairline'
+                        ? 'border-teal-solid bg-teal-solid text-white shadow-hairline'
                         : 'border-transparent bg-transparent text-slate-muted hover:border-hairline hover:bg-paper hover:text-ink'
                     }`}
                   >
@@ -406,7 +408,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           active
                             ? 'bg-white/20 text-white'
                             : item.id === 'inbox' && unreadCount > 0
-                              ? 'bg-terracotta-award text-white'
+                              ? 'bg-terracotta-solid text-white'
                               : 'bg-paper text-slate-muted'
                         }`}
                       >
@@ -507,7 +509,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           sortOrder: bundle.publications.length + 1,
                         });
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-teal-academic px-3.5 py-2 font-mono text-xs font-medium text-white"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-teal-solid px-3.5 py-2 font-mono text-xs font-medium text-white"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Publication</span>
@@ -598,7 +600,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <button
                     type="submit"
                     disabled={busy}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-teal-academic px-4 py-2 font-mono text-xs font-medium text-white hover:bg-teal-academic/90"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-teal-solid px-4 py-2 font-mono text-xs font-medium text-white hover:bg-teal-academic/90"
                   >
                     <Save className="h-3.5 w-3.5" />
                     <span>{busy ? 'Saving...' : 'Save All Profile Changes'}</span>
@@ -938,7 +940,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           sortOrder: bundle.publications.length + 1,
                         })
                       }
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-teal-academic px-3.5 py-2 font-mono text-xs font-medium text-white"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-teal-solid px-3.5 py-2 font-mono text-xs font-medium text-white"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Paper</span>
@@ -983,7 +985,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           onClick={() => handleDeleteClick('publications', pub.id)}
                           className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 font-mono text-xs ${
                             confirmDeleteId === pub.id
-                              ? 'border-terracotta-award bg-terracotta-award text-white'
+                              ? 'border-terracotta-solid bg-terracotta-solid text-white'
                               : 'border-hairline bg-paper text-slate-muted hover:text-terracotta-award'
                           }`}
                         >
@@ -1022,7 +1024,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         sortOrder: bundle.timelineItems.length + 1,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-md bg-teal-academic px-3.5 py-2 font-mono text-xs font-medium text-white"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-teal-solid px-3.5 py-2 font-mono text-xs font-medium text-white"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Entry</span>
@@ -1061,7 +1063,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           onClick={() => handleDeleteClick('timeline_items', item.id)}
                           className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 font-mono text-xs ${
                             confirmDeleteId === item.id
-                              ? 'border-terracotta-award bg-terracotta-award text-white'
+                              ? 'border-terracotta-solid bg-terracotta-solid text-white'
                               : 'border-hairline bg-paper text-slate-muted hover:text-terracotta-award'
                           }`}
                         >
@@ -1096,7 +1098,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         sortOrder: bundle.researchInterests.length + 1,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-md bg-teal-academic px-3.5 py-2 font-mono text-xs font-medium text-white"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-teal-solid px-3.5 py-2 font-mono text-xs font-medium text-white"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Pillar</span>
@@ -1132,7 +1134,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             onClick={() => handleDeleteClick('research_interests', item.id)}
                             className={`rounded border px-2 py-1 font-mono text-[11px] ${
                               confirmDeleteId === item.id
-                                ? 'border-terracotta-award bg-terracotta-award text-white'
+                                ? 'border-terracotta-solid bg-terracotta-solid text-white'
                                 : 'border-hairline text-slate-muted hover:text-terracotta-award'
                             }`}
                           >
@@ -1164,7 +1166,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           sortOrder: bundle.honorsAwards.length + 1,
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded-md bg-teal-academic px-3 py-1.5 font-mono text-xs text-white"
+                      className="inline-flex items-center gap-1 rounded-md bg-teal-solid px-3 py-1.5 font-mono text-xs text-white"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Honor</span>
@@ -1196,7 +1198,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           onClick={() => handleDeleteClick('honors_awards', h.id)}
                           className={`rounded border px-2 py-1 font-mono text-[11px] ${
                             confirmDeleteId === h.id
-                              ? 'border-terracotta-award bg-terracotta-award text-white'
+                              ? 'border-terracotta-solid bg-terracotta-solid text-white'
                               : 'border-hairline text-slate-muted hover:text-terracotta-award'
                           }`}
                         >
@@ -1222,7 +1224,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           sortOrder: bundle.leadershipService.length + 1,
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded-md bg-teal-academic px-3 py-1.5 font-mono text-xs text-white"
+                      className="inline-flex items-center gap-1 rounded-md bg-teal-solid px-3 py-1.5 font-mono text-xs text-white"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Service</span>
@@ -1252,7 +1254,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           onClick={() => handleDeleteClick('leadership_service', s.id)}
                           className={`rounded border px-2 py-1 font-mono text-[11px] ${
                             confirmDeleteId === s.id
-                              ? 'border-terracotta-award bg-terracotta-award text-white'
+                              ? 'border-terracotta-solid bg-terracotta-solid text-white'
                               : 'border-hairline text-slate-muted hover:text-terracotta-award'
                           }`}
                         >
@@ -1292,7 +1294,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         sortOrder: bundle.technicalArtifacts.length + 1,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-md bg-teal-academic px-3.5 py-2 font-mono text-xs font-medium text-white"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-teal-solid px-3.5 py-2 font-mono text-xs font-medium text-white"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Artifact</span>
@@ -1329,7 +1331,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             onClick={() => handleDeleteClick('technical_artifacts', a.id)}
                             className={`rounded border px-2 py-1 font-mono text-[11px] ${
                               confirmDeleteId === a.id
-                                ? 'border-terracotta-award bg-terracotta-award text-white'
+                                ? 'border-terracotta-solid bg-terracotta-solid text-white'
                                 : 'border-hairline text-slate-muted hover:text-terracotta-award'
                             }`}
                           >
@@ -1358,7 +1360,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       type="button"
                       onClick={() => setInboxFilter('all')}
                       className={`rounded px-2.5 py-1 font-mono text-xs ${
-                        inboxFilter === 'all' ? 'bg-ink text-white' : 'text-slate-muted'
+                        inboxFilter === 'all' ? 'bg-ink text-alabaster' : 'text-slate-muted'
                       }`}
                     >
                       All ({messages.length})
@@ -1367,7 +1369,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       type="button"
                       onClick={() => setInboxFilter('unread')}
                       className={`rounded px-2.5 py-1 font-mono text-xs ${
-                        inboxFilter === 'unread' ? 'bg-teal-academic text-white' : 'text-slate-muted'
+                        inboxFilter === 'unread' ? 'bg-teal-solid text-white' : 'text-slate-muted'
                       }`}
                     >
                       Unread ({unreadCount})
@@ -1431,7 +1433,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               onClick={() => handleDeleteClick('contact_messages', msg.id)}
                               className={`rounded border px-2 py-1 font-mono text-xs ${
                                 confirmDeleteId === msg.id
-                                  ? 'border-terracotta-award bg-terracotta-award text-white'
+                                  ? 'border-terracotta-solid bg-terracotta-solid text-white'
                                   : 'border-hairline text-slate-muted hover:text-terracotta-award'
                               }`}
                             >

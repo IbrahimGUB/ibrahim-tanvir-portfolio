@@ -91,7 +91,7 @@ export const PublicationList: React.FC<PublicationListProps> = ({
                 onClick={() => setSelectedYear('All')}
                 className={`whitespace-nowrap rounded px-2.5 py-1 font-mono text-xs transition-colors ${
                   selectedYear === 'All'
-                    ? 'bg-ink text-white'
+                    ? 'bg-ink text-alabaster'
                     : 'text-slate-muted hover:text-ink'
                 }`}
               >
@@ -104,7 +104,7 @@ export const PublicationList: React.FC<PublicationListProps> = ({
                   onClick={() => setSelectedYear(yr)}
                   className={`whitespace-nowrap rounded px-2.5 py-1 font-mono text-xs transition-colors ${
                     selectedYear === yr
-                      ? 'bg-ink text-white'
+                      ? 'bg-ink text-alabaster'
                       : 'text-slate-muted hover:text-ink'
                   }`}
                 >
@@ -121,7 +121,7 @@ export const PublicationList: React.FC<PublicationListProps> = ({
                   onClick={() => setSelectedVenue(venue)}
                   className={`whitespace-nowrap rounded px-2.5 py-1 font-mono text-xs transition-colors ${
                     selectedVenue === venue
-                      ? 'bg-teal-academic text-white'
+                      ? 'bg-teal-solid text-white'
                       : 'text-slate-muted hover:text-ink'
                   }`}
                 >

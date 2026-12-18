@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, CheckCircle2, Lock, LogIn, Mail } from 'lucide-react';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 
 interface AdminLoginFormProps {
@@ -80,13 +81,16 @@ export const AdminLoginForm: React.FC<AdminLoginFormProps> = ({ unauthorizedEmai
             <Lock className="h-3.5 w-3.5" />
             <span>Admin CMS · CSEDU Portfolio</span>
           </div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1 font-mono text-xs text-slate-muted hover:text-ink"
-          >
-            <ArrowLeft className="h-3 w-3" />
-            <span>Back</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 font-mono text-xs text-slate-muted hover:text-ink"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              <span>Back</span>
+            </Link>
+          </div>
         </div>
 
         <h1 className="mt-5 font-serif text-2xl font-medium text-ink">
@@ -185,7 +189,7 @@ export const AdminLoginForm: React.FC<AdminLoginFormProps> = ({ unauthorizedEmai
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-teal-academic px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-academic/90 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-teal-solid px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-solid/90 disabled:opacity-60"
           >
             {mode === 'magic' ? <Mail className="h-4 w-4" /> : <LogIn className="h-4 w-4" />}
             <span>

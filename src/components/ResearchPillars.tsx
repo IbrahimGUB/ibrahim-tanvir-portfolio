@@ -57,7 +57,7 @@ export const ResearchPillars: React.FC<ResearchPillarsProps> = ({
                 onClick={() => onSelectInterest(null)}
                 className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs transition-all ${
                   selectedInterest === null
-                    ? 'border-teal-academic bg-teal-academic text-white'
+                    ? 'border-teal-solid bg-teal-solid text-white'
                     : 'border-hairline bg-paper text-slate-muted hover:border-ink/30 hover:text-ink'
                 }`}
               >
@@ -74,7 +74,7 @@ export const ResearchPillars: React.FC<ResearchPillarsProps> = ({
                     onClick={() => handleTagClick(interest.id)}
                     className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-all active:scale-[0.98] ${
                       isSelected
-                        ? 'border-teal-academic bg-teal-academic text-white shadow-hairline'
+                        ? 'border-teal-solid bg-teal-solid text-white shadow-hairline'
                         : 'border-hairline bg-paper text-ink hover:border-teal-academic/50 hover:text-teal-academic'
                     }`}
                   >

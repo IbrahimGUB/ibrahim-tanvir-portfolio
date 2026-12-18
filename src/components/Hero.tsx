@@ -75,7 +75,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenCv }) => {
               <button
                 type="button"
                 onClick={onOpenCv}
-                className="inline-flex items-center gap-2 rounded-md bg-teal-academic px-4 py-2.5 text-sm font-medium text-white shadow-hairline transition-all hover:bg-teal-academic/90 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-md bg-teal-solid px-4 py-2.5 text-sm font-medium text-white shadow-hairline transition-all hover:bg-teal-solid/90 active:scale-[0.98]"
               >
                 <FileText className="h-4 w-4" />
                 <span>Print-Ready CV (PDF)</span>

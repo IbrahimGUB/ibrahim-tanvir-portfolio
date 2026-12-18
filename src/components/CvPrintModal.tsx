@@ -42,7 +42,7 @@ export const CvPrintModal: React.FC<CvPrintModalProps> = ({ isOpen, onClose, bun
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-50 overflow-y-auto bg-ink/45 p-2 sm:p-6 print:static print:overflow-visible print:bg-white print:p-0"
+          className="fixed inset-0 z-50 overflow-y-auto bg-black/50 p-2 sm:p-6 dark:bg-black/70 print:static print:overflow-visible print:bg-white print:p-0"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -75,7 +75,7 @@ export const CvPrintModal: React.FC<CvPrintModalProps> = ({ isOpen, onClose, bun
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-teal-academic px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-all hover:bg-teal-academic/90 active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-teal-solid px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-all hover:bg-teal-solid/90 active:scale-[0.98]"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print / Save as PDF</span>

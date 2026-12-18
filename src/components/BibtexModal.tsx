@@ -43,7 +43,7 @@ export const BibtexModal: React.FC<BibtexModalProps> = ({ publication, onClose }
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm dark:bg-black/70"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -102,7 +102,7 @@ export const BibtexModal: React.FC<BibtexModalProps> = ({ publication, onClose }
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-teal-academic px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-all hover:bg-teal-academic/90 active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-teal-solid px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-all hover:bg-teal-solid/90 active:scale-[0.98]"
                 >
                   {copied ? (
                     <>

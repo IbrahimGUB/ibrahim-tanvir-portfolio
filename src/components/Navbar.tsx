@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { FileText, Lock, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 interface NavbarProps {
   activeSection: string;
@@ -34,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenCv, name })
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-hairline bg-alabaster/85 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-hairline bg-[var(--bg-nav)] backdrop-blur-md">
       <div className="mx-auto flex max-w-editorial items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a
           href="#about"
@@ -99,10 +100,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenCv, name })
             <Lock className="h-3 w-3" />
             <span>Admin</span>
           </Link>
+
+          <div className="ml-1.5">
+            <ThemeToggle />
+          </div>
         </nav>
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
           <button
             type="button"
             onClick={onOpenCv}
