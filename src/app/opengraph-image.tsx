@@ -4,7 +4,7 @@ import { ImageResponse } from 'next/og';
 
 export const runtime = 'nodejs';
 export const alt =
-  'Ibrahim Tanvir — MS (by Research) Candidate in CSE, University of Dhaka (CSEDU)';
+  'Ibrahim Tanvir — MS (by Research) Student in CSE, University of Dhaka (CSEDU)';
 export const size = {
   width: 1200,
   height: 630,
@@ -129,19 +129,19 @@ export default async function OpenGraphImage() {
                   display: 'flex',
                 }}
               >
-                MS (by Research) Candidate in Computer Science & Engineering
+                MS (by Research) Student in Computer Science & Engineering
               </div>
               <div
                 style={{
                   marginTop: '14px',
-                  fontSize: '19px',
+                  fontSize: '18px',
                   fontFamily: 'sans-serif',
                   color: '#52525B',
                   lineHeight: 1.45,
                   display: 'flex',
                 }}
               >
-                Aerial Edge Computing · Multi-UAV Networks · Task Offloading · Machine Learning
+                IoMT · Federated Learning · Edge-Cloud Computing · Multi-Agent RL · Differential Privacy
               </div>
             </div>
 

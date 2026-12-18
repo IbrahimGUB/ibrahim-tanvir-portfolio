@@ -13,11 +13,11 @@ export const PROFILE: ProfileData = {
   id: 'default',
   name: 'Ibrahim Tanvir',
   initials: 'IT',
-  headline: 'MS (by Research) Candidate in Computer Science & Engineering, University of Dhaka (CSEDU)',
+  headline: 'MS (by Research) Student in Computer Science & Engineering, University of Dhaka (CSEDU)',
   affiliation: 'Green Networking Research Group (GNR) · Dept. of CSE, University of Dhaka',
   location: 'Kazipara, Mirpur, Dhaka 1216, Bangladesh',
   hometown: 'Noakhali, Bangladesh',
-  bio: 'Computer Science researcher at the University of Dhaka (CSEDU) investigating Aerial Edge Computing (AEC), Multi-UAV Networks, Intelligent Task Offloading, and Machine Learning. Combining Transformer-enhanced Multi-Agent Deep Reinforcement Learning with digital-twin wireless modeling, alongside a sustained commitment to academic mentorship and university teaching.',
+  bio: 'Computer Science researcher at the University of Dhaka (CSEDU) investigating Aerial Edge Computing (AEC), Multi-UAV Networks, Edge-Cloud Computing, and privacy-preserving Federated Learning for the Internet of Medical Things (IoMT). Combining Multi-Agent Reinforcement Learning (MADDPG/MAPPO) and Differential Privacy with digital-twin wireless modeling, alongside a sustained commitment to academic mentorship and university teaching.',
   careerObjective:
     'MSc student in Computer Science at the University of Dhaka with a strong foundation in machine learning, data analysis, and Python programming. Aspiring to contribute to academia as a CS lecturer, combining hands-on research experience in edge computing and AI with a demonstrated passion for teaching, mentoring, and fostering student development.',
   primaryEmail: 'ibrahimtanvir680@gmail.com',
@@ -117,7 +117,7 @@ export const RESEARCH_INTERESTS: ResearchInterest[] = [
     shortLabel: 'Aerial Edge Computing',
     description:
       'Digital-twin-assisted aerial-terrestrial compute architectures enabling low-latency edge intelligence over dynamic topologies.',
-    keywords: ['Digital Twin', 'Air-Ground Integration', 'MEC'],
+    keywords: ['Digital Twin', 'Edge-Cloud Computing', 'Air-Ground MEC'],
     sortOrder: 1,
   },
   {
@@ -126,7 +126,7 @@ export const RESEARCH_INTERESTS: ResearchInterest[] = [
     shortLabel: 'Multi-UAV Networks',
     description:
       'Cooperative multi-agent coordination, 3D trajectory planning, and interference-aware swarming for UAV-mounted edge servers.',
-    keywords: ['Cooperative Swarm', 'Trajectory Design', 'MADDPG'],
+    keywords: ['Multi-Agent RL', 'MADDPG / MAPPO', 'Trajectory Design'],
     sortOrder: 2,
   },
   {
@@ -135,7 +135,7 @@ export const RESEARCH_INTERESTS: ResearchInterest[] = [
     shortLabel: 'Intelligent Task Offloading',
     description:
       'Joint latency- and energy-optimal computation offloading and resource allocation via attention-augmented reinforcement learning.',
-    keywords: ['Latency-Energy Tradeoff', 'Gated Transformer', 'Optimization'],
+    keywords: ['Latency-Energy Tradeoff', 'Gated Transformer', 'Dual-Criterion Routing'],
     sortOrder: 3,
   },
   {
@@ -143,8 +143,8 @@ export const RESEARCH_INTERESTS: ResearchInterest[] = [
     label: 'Federated & Distributed Learning',
     shortLabel: 'Federated & Distributed Learning',
     description:
-      'Decentralized representation learning, multi-agent policy training, and leak-free dual-stream neural architectures.',
-    keywords: ['Multi-Agent DRL', 'Dual-Stream Fusion', 'Transfer Learning'],
+      'Hierarchical Split Federated Learning (HASFL) across Edge-Cloud Computing tiers (IoMTs -> Smartphone -> Fog -> Cloud), combining MAPPO dual-criterion routing with TEE, Adaptive Differential Privacy, and FastSecAgg.',
+    keywords: ['IoMT', 'Federated Learning', 'Differential Privacy', 'Edge-Cloud Computing'],
     sortOrder: 4,
   },
   {
@@ -328,7 +328,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     courseworkPlaceholder:
       'Neural Network, Machine Learning & Data Mining, Wireless Mesh Networking, Cloud Computing, Network Performance Analysis',
     highlights: [
-      'Conducting graduate thesis research in the Green Networking Research Group (GNR) on digital-twin Aerial Edge Computing, Split Federated Learning, and Multi-UAV networks.',
+      'Thesis (HASFL): Four-tier Hierarchical Split Federated Learning for IoMT using PSS/CS Dual-Criterion MAPPO routing, Edge alarms vs. Cloud LLM explanations, and TEE + Adaptive Differential Privacy + FastSecAgg (PTB-XL ECG: ~0.778 F1; reconstruction PSNR reduced from 45.70 dB to -5.15 dB at epsilon = 0.10).',
       'Co-authored journal article in Vehicular Communications (Elsevier, 2026) and accepted paper at IEEE COMPAS 2026.',
     ],
     sortOrder: 1,
