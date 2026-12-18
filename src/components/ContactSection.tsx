@@ -240,7 +240,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
               <div className="mt-5 flex items-center justify-between gap-4">
                 <span className="font-mono text-[11px] text-slate-muted">
-                  Backed by Next.js API · Supabase & Resend
+                  Typically responds within 24–48 hours
                 </span>
                 <button
                   type="submit"
