@@ -1,15 +1,31 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://ibrahim-tanvir-portfolio-zeta.vercel.app');
+
 export const metadata: Metadata = {
-  title: 'Ibrahim Tanvir — Computer Science Researcher | University of Dhaka (CSEDU)',
+  metadataBase: new URL(SITE_URL),
+  title: 'Ibrahim Tanvir — Computer Science Researcher (CSEDU)',
   description:
-    'Academic portfolio and dynamic CV of Ibrahim Tanvir, MS (by Research) Candidate in Computer Science & Engineering at the University of Dhaka (CSEDU). Researching Aerial Edge Computing, Multi-UAV Networks, Intelligent Task Offloading, and Machine Learning.',
+    'MS (by Research) Candidate at the University of Dhaka (CSEDU). Researching Aerial Edge Computing, Multi-UAV Networks, Intelligent Task Offloading, and Machine Learning · Best Paper Award IEEE STI 2024.',
   openGraph: {
     title: 'Ibrahim Tanvir — Computer Science Researcher (CSEDU)',
     description:
-      'Aerial Edge Computing (AEC), Multi-UAV Networks, Intelligent Task Offloading, and Machine Learning · Best Paper Award IEEE STI 2024.',
-    type: 'profile',
+      'MS (by Research) Candidate at the University of Dhaka (CSEDU) · Aerial Edge Computing, Multi-UAV Networks, Task Offloading & ML · Best Paper Award IEEE STI 2024.',
+    url: SITE_URL,
+    siteName: 'Ibrahim Tanvir — Academic Portfolio & CV',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Ibrahim Tanvir — Computer Science Researcher (CSEDU)',
+    description:
+      'MS (by Research) Candidate at the University of Dhaka (CSEDU) · Aerial Edge Computing, Multi-UAV Networks & ML.',
   },
 };
 
