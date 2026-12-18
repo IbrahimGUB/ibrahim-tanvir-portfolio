@@ -6,57 +6,79 @@ export const runtime = 'nodejs';
 export const alt =
   'Ibrahim Tanvir — MS (by Research) Student in CSE, University of Dhaka (CSEDU)';
 export const size = {
-  width: 1200,
-  height: 630,
+  width: 2400,
+  height: 1260,
 };
 export const contentType = 'image/png';
 
 export default async function OpenGraphImage() {
-  const imagePath = path.join(process.cwd(), 'public', 'images', 'ibrahim-tanvir.jpg');
-  const imageBuffer = await fs.readFile(imagePath);
+  const root = process.cwd();
+  const fontsDir = path.join(root, 'src', 'assets', 'fonts');
+
+  const [
+    imageBuffer,
+    newsreaderMedium,
+    newsreaderSemiBold,
+    newsreaderItalic,
+    interRegular,
+    interMedium,
+    jetbrainsMonoMedium,
+  ] = await Promise.all([
+    fs.readFile(path.join(root, 'public', 'images', 'ibrahim-tanvir.jpg')),
+    fs.readFile(path.join(fontsDir, 'Newsreader-Medium.ttf')),
+    fs.readFile(path.join(fontsDir, 'Newsreader-SemiBold.ttf')),
+    fs.readFile(path.join(fontsDir, 'Newsreader-Italic.ttf')),
+    fs.readFile(path.join(fontsDir, 'Inter-Regular.ttf')),
+    fs.readFile(path.join(fontsDir, 'Inter-Medium.ttf')),
+    fs.readFile(path.join(fontsDir, 'JetBrainsMono-Medium.ttf')),
+  ]);
+
   const avatarSrc = `data:image/jpeg;base64,${imageBuffer.toString('base64')}`;
 
   return new ImageResponse(
     (
       <div
         style={{
-          width: '1200px',
-          height: '630px',
+          width: '2400px',
+          height: '1260px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           backgroundColor: '#FAF9F6',
-          padding: '36px 44px',
-          fontFamily: 'Georgia, serif',
+          padding: '64px 76px',
+          fontFamily: 'Inter',
           color: '#18181B',
           position: 'relative',
         }}
       >
-        {/* Top Accent Rule */}
+        {/* Top Architectural Dual-Tone Accent Rule */}
         <div
           style={{
             position: 'absolute',
             top: 0,
             left: 0,
             right: 0,
-            height: '6px',
-            backgroundColor: '#0F766E',
+            height: '12px',
             display: 'flex',
           }}
-        />
+        >
+          <div style={{ flex: 3, backgroundColor: '#0F766E', display: 'flex' }} />
+          <div style={{ flex: 1, backgroundColor: '#B45309', display: 'flex' }} />
+        </div>
 
-        {/* Main Card Container */}
+        {/* Main Elevated Editorial Sheet */}
         <div
           style={{
             display: 'flex',
             flex: 1,
             backgroundColor: '#FFFFFF',
-            border: '1px solid #E5E7EB',
-            borderRadius: '14px',
-            padding: '38px 42px',
+            border: '2px solid #E5E7EB',
+            borderRadius: '28px',
+            padding: '68px 76px',
             justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '36px',
+            alignItems: 'stretch',
+            gap: '68px',
+            boxShadow: '0 32px 80px -24px rgba(24, 24, 27, 0.08)',
           }}
         >
           {/* Left Editorial Column */}
@@ -66,23 +88,22 @@ export default async function OpenGraphImage() {
               flexDirection: 'column',
               justifyContent: 'space-between',
               flex: 1,
-              height: '100%',
             }}
           >
-            {/* Badges */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {/* Top Credential Badges */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   backgroundColor: 'rgba(15, 118, 110, 0.08)',
-                  border: '1px solid rgba(15, 118, 110, 0.25)',
+                  border: '2px solid rgba(15, 118, 110, 0.25)',
                   color: '#0F766E',
                   borderRadius: '9999px',
-                  padding: '6px 14px',
-                  fontSize: '15px',
-                  fontFamily: 'monospace',
-                  fontWeight: 600,
+                  padding: '10px 26px',
+                  fontSize: '26px',
+                  fontFamily: 'JetBrains Mono',
+                  fontWeight: 500,
                 }}
               >
                 University of Dhaka (CSEDU) · GNR Lab
@@ -92,52 +113,58 @@ export default async function OpenGraphImage() {
                   display: 'flex',
                   alignItems: 'center',
                   backgroundColor: 'rgba(180, 83, 9, 0.09)',
-                  border: '1px solid rgba(180, 83, 9, 0.28)',
+                  border: '2px solid rgba(180, 83, 9, 0.28)',
                   color: '#B45309',
                   borderRadius: '9999px',
-                  padding: '6px 14px',
-                  fontSize: '15px',
-                  fontFamily: 'monospace',
-                  fontWeight: 600,
+                  padding: '10px 26px',
+                  fontSize: '26px',
+                  fontFamily: 'JetBrains Mono',
+                  fontWeight: 500,
                 }}
               >
                 Best Paper Award · IEEE STI 2024
               </div>
             </div>
 
-            {/* Name & Headline */}
-            <div style={{ display: 'flex', flexDirection: 'column', marginTop: '14px' }}>
+            {/* Hero Wordmark & Thesis Focus */}
+            <div style={{ display: 'flex', flexDirection: 'column', marginTop: '12px' }}>
               <div
                 style={{
-                  fontSize: '64px',
-                  fontWeight: 600,
-                  lineHeight: 1.05,
-                  letterSpacing: '-0.02em',
+                  fontFamily: 'Newsreader',
+                  fontSize: '146px',
+                  fontWeight: 500,
+                  lineHeight: 1.02,
+                  letterSpacing: '-0.025em',
                   color: '#18181B',
                   display: 'flex',
                 }}
               >
                 Ibrahim Tanvir
               </div>
+
               <div
                 style={{
-                  marginTop: '12px',
-                  fontSize: '26px',
+                  marginTop: '24px',
+                  fontFamily: 'Newsreader',
+                  fontSize: '50px',
+                  fontWeight: 400,
                   fontStyle: 'italic',
                   color: '#0F766E',
-                  lineHeight: 1.3,
+                  lineHeight: 1.24,
                   display: 'flex',
                 }}
               >
                 MS (by Research) Student in Computer Science & Engineering
               </div>
+
               <div
                 style={{
-                  marginTop: '14px',
-                  fontSize: '18px',
-                  fontFamily: 'sans-serif',
+                  marginTop: '28px',
+                  fontFamily: 'Inter',
+                  fontSize: '34px',
+                  fontWeight: 400,
                   color: '#52525B',
-                  lineHeight: 1.45,
+                  lineHeight: 1.48,
                   display: 'flex',
                 }}
               >
@@ -145,33 +172,34 @@ export default async function OpenGraphImage() {
               </div>
             </div>
 
-            {/* Bottom Pills & Contact Strip */}
+            {/* Bottom Swiss-Grid Metadata Footer */}
             <div
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '16px',
-                borderTop: '1px solid #E5E7EB',
-                paddingTop: '18px',
+                gap: '28px',
+                borderTop: '2px solid #E5E7EB',
+                paddingTop: '34px',
               }}
             >
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'nowrap' }}>
+              <div style={{ display: 'flex', gap: '16px', flexWrap: 'nowrap' }}>
                 {[
                   'Vehicular Communications',
                   'IEEE COMPAS 2026',
                   'IEEE STI 2024',
-                  'CV & Portfolio',
+                  'HASFL · IoMT',
                 ].map((label) => (
                   <div
                     key={label}
                     style={{
                       display: 'flex',
                       backgroundColor: '#FAF9F6',
-                      border: '1px solid #E5E7EB',
-                      borderRadius: '6px',
-                      padding: '6px 11px',
-                      fontSize: '14px',
-                      fontFamily: 'monospace',
+                      border: '2px solid #E5E7EB',
+                      borderRadius: '12px',
+                      padding: '11px 22px',
+                      fontSize: '25px',
+                      fontFamily: 'JetBrains Mono',
+                      fontWeight: 500,
                       color: '#18181B',
                     }}
                   >
@@ -184,8 +212,10 @@ export default async function OpenGraphImage() {
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  fontFamily: 'monospace',
-                  fontSize: '15px',
+                  alignItems: 'center',
+                  fontFamily: 'JetBrains Mono',
+                  fontSize: '26px',
+                  fontWeight: 500,
                   color: '#52525B',
                 }}
               >
@@ -195,46 +225,81 @@ export default async function OpenGraphImage() {
             </div>
           </div>
 
-          {/* Right Portrait Column (Uncropped 793:1024 inside crisp mat) */}
+          {/* Right Column: Designer Academic Dossier Frame */}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '300px',
+              justifyContent: 'space-between',
+              width: '588px',
               flexShrink: 0,
               backgroundColor: '#FAF9F6',
-              border: '1px solid #E5E7EB',
-              borderRadius: '12px',
-              padding: '14px',
+              border: '2px solid #E5E7EB',
+              borderRadius: '24px',
+              padding: '28px',
             }}
           >
-            <img
-              src={avatarSrc}
-              alt="Ibrahim Tanvir"
-              width={272}
-              height={351}
-              style={{
-                width: '272px',
-                height: '351px',
-                objectFit: 'contain',
-                borderRadius: '8px',
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #E5E7EB',
-              }}
-            />
+            {/* Dossier Header Strip */}
             <div
               style={{
-                marginTop: '12px',
-                fontFamily: 'monospace',
-                fontSize: '13px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                fontFamily: 'JetBrains Mono',
+                fontSize: '22px',
+                fontWeight: 500,
                 color: '#52525B',
                 letterSpacing: '0.06em',
-                display: 'flex',
+                paddingBottom: '18px',
               }}
             >
-              CS RESEARCHER · DHAKA
+              <span>ACADEMIC DOSSIER</span>
+              <span style={{ color: '#0F766E' }}>DHAKA · BD</span>
+            </div>
+
+            {/* Matted Portrait */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: '#FFFFFF',
+                border: '2px solid #E5E7EB',
+                borderRadius: '16px',
+                padding: '14px',
+                boxShadow: '0 12px 30px -10px rgba(24, 24, 27, 0.08)',
+              }}
+            >
+              <img
+                src={avatarSrc}
+                alt="Ibrahim Tanvir"
+                width={504}
+                height={651}
+                style={{
+                  width: '504px',
+                  height: '651px',
+                  objectFit: 'contain',
+                  borderRadius: '10px',
+                }}
+              />
+            </div>
+
+            {/* Dossier Metrics Footer */}
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                paddingTop: '20px',
+                fontFamily: 'JetBrains Mono',
+                fontSize: '22px',
+                fontWeight: 500,
+                color: '#18181B',
+              }}
+            >
+              <span>M.S. 3.67 / 4.00</span>
+              <span style={{ color: '#E5E7EB' }}>|</span>
+              <span>B.SC. 3.83 / 4.00</span>
             </div>
           </div>
         </div>
@@ -242,6 +307,44 @@ export default async function OpenGraphImage() {
     ),
     {
       ...size,
+      fonts: [
+        {
+          name: 'Newsreader',
+          data: newsreaderMedium,
+          weight: 500,
+          style: 'normal',
+        },
+        {
+          name: 'Newsreader',
+          data: newsreaderSemiBold,
+          weight: 600,
+          style: 'normal',
+        },
+        {
+          name: 'Newsreader',
+          data: newsreaderItalic,
+          weight: 400,
+          style: 'italic',
+        },
+        {
+          name: 'Inter',
+          data: interRegular,
+          weight: 400,
+          style: 'normal',
+        },
+        {
+          name: 'Inter',
+          data: interMedium,
+          weight: 500,
+          style: 'normal',
+        },
+        {
+          name: 'JetBrains Mono',
+          data: jetbrainsMonoMedium,
+          weight: 500,
+          style: 'normal',
+        },
+      ],
     }
   );
 }
