@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Lock, LogIn } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Lock, LogIn, Mail } from 'lucide-react';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 
 interface AdminLoginFormProps {
@@ -12,9 +12,11 @@ interface AdminLoginFormProps {
 
 export const AdminLoginForm: React.FC<AdminLoginFormProps> = ({ unauthorizedEmail }) => {
   const router = useRouter();
-  const [email, setEmail] = useState('');
+  const [mode, setMode] = useState<'password' | 'magic'>('password');
+  const [email, setEmail] = useState('ibrahimtanvir680@gmail.com');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [magicSent, setMagicSent] = useState(false);
   const [error, setError] = useState<string | null>(
     unauthorizedEmail
       ? `Signed in as ${unauthorizedEmail}, which does not match ADMIN_EMAIL.`
@@ -25,9 +27,27 @@ export const AdminLoginForm: React.FC<AdminLoginFormProps> = ({ unauthorizedEmai
     e.preventDefault();
     setLoading(true);
     setError(null);
+    setMagicSent(false);
 
     try {
       const supabase = createSupabaseBrowserClient();
+
+      if (mode === 'magic') {
+        const { error: otpError } = await supabase.auth.signInWithOtp({
+          email,
+          options: {
+            shouldCreateUser: false,
+            emailRedirectTo: `${window.location.origin}/auth/callback?next=/admin`,
+          },
+        });
+        if (otpError) {
+          setError(otpError.message);
+          return;
+        }
+        setMagicSent(true);
+        return;
+      }
+
       const { error: authError } = await supabase.auth.signInWithPassword({
         email,
         password,
@@ -76,6 +96,35 @@ export const AdminLoginForm: React.FC<AdminLoginFormProps> = ({ unauthorizedEmai
           Authenticate with your Supabase Admin account to update publications, timeline items, CV PDF, and view inquiries.
         </p>
 
+        <div className="mt-5 flex rounded-md border border-hairline bg-alabaster p-1">
+          <button
+            type="button"
+            onClick={() => {
+              setMode('password');
+              setError(null);
+              setMagicSent(false);
+            }}
+            className={`flex-1 rounded py-1.5 font-mono text-xs transition-colors ${
+              mode === 'password' ? 'bg-paper font-medium text-ink shadow-hairline' : 'text-slate-muted'
+            }`}
+          >
+            Password
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMode('magic');
+              setError(null);
+              setMagicSent(false);
+            }}
+            className={`flex-1 rounded py-1.5 font-mono text-xs transition-colors ${
+              mode === 'magic' ? 'bg-paper font-medium text-ink shadow-hairline' : 'text-slate-muted'
+            }`}
+          >
+            Magic Link
+          </button>
+        </div>
+
         {error && (
           <div className="mt-4 rounded-md border border-terracotta-award/30 bg-terracotta-soft px-3.5 py-2.5 text-xs text-terracotta-award">
             {error}
@@ -88,6 +137,15 @@ export const AdminLoginForm: React.FC<AdminLoginFormProps> = ({ unauthorizedEmai
                 Sign out and switch account
               </button>
             )}
+          </div>
+        )}
+
+        {magicSent && (
+          <div className="mt-4 flex items-start gap-2 rounded-md border border-teal-academic/30 bg-teal-soft px-3.5 py-2.5 text-xs text-teal-academic">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              Check <strong>{email}</strong> for your sign-in link.
+            </span>
           </div>
         )}
 
@@ -107,28 +165,36 @@ export const AdminLoginForm: React.FC<AdminLoginFormProps> = ({ unauthorizedEmai
             />
           </div>
 
-          <div>
-            <label htmlFor="admin-password" className="block font-mono text-xs text-ink">
-              Password
-            </label>
-            <input
-              id="admin-password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••••••"
-              className="mt-1.5 w-full rounded-md border border-hairline bg-alabaster px-3 py-2 text-sm text-ink focus:border-teal-academic focus:outline-none"
-            />
-          </div>
+          {mode === 'password' && (
+            <div>
+              <label htmlFor="admin-password" className="block font-mono text-xs text-ink">
+                Password
+              </label>
+              <input
+                id="admin-password"
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••••••"
+                className="mt-1.5 w-full rounded-md border border-hairline bg-alabaster px-3 py-2 text-sm text-ink focus:border-teal-academic focus:outline-none"
+              />
+            </div>
+          )}
 
           <button
             type="submit"
             disabled={loading}
             className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-teal-academic px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-academic/90 disabled:opacity-60"
           >
-            <LogIn className="h-4 w-4" />
-            <span>{loading ? 'Signing in...' : 'Sign In'}</span>
+            {mode === 'magic' ? <Mail className="h-4 w-4" /> : <LogIn className="h-4 w-4" />}
+            <span>
+              {loading
+                ? 'Please wait...'
+                : mode === 'magic'
+                  ? 'Send Magic Link'
+                  : 'Sign In'}
+            </span>
           </button>
         </form>
       </div>

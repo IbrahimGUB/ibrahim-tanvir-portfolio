@@ -1,5 +1,5 @@
 -- Ibrahim Tanvir Academic Portfolio & Dynamic CV Schema
--- Run this in Supabase SQL Editor (Free Tier Compatible)
+-- Hardened for Supabase PostgreSQL 17 + RLS + Free Tier
 
 -- 1. Profile & Singleton Settings
 create table if not exists public.profile_settings (
@@ -134,6 +134,15 @@ create table if not exists public.contact_messages (
   created_at timestamptz not null default now()
 );
 
+-- Ordering indexes
+create index if not exists idx_research_interests_sort on public.research_interests (sort_order);
+create index if not exists idx_publications_sort on public.publications (sort_order, year desc);
+create index if not exists idx_timeline_items_sort on public.timeline_items (sort_order);
+create index if not exists idx_honors_awards_sort on public.honors_awards (sort_order);
+create index if not exists idx_leadership_service_sort on public.leadership_service (sort_order);
+create index if not exists idx_technical_artifacts_sort on public.technical_artifacts (sort_order);
+create index if not exists idx_contact_messages_created on public.contact_messages (created_at desc);
+
 -- Enable Row Level Security (RLS)
 alter table public.profile_settings enable row level security;
 alter table public.research_interests enable row level security;
@@ -145,44 +154,73 @@ alter table public.technical_artifacts enable row level security;
 alter table public.contact_messages enable row level security;
 
 -- Public Read Policies for Portfolio & CV
-create policy "Public read profile_settings" on public.profile_settings for select using (true);
-create policy "Public read research_interests" on public.research_interests for select using (true);
-create policy "Public read publications" on public.publications for select using (true);
-create policy "Public read timeline_items" on public.timeline_items for select using (true);
-create policy "Public read honors_awards" on public.honors_awards for select using (true);
-create policy "Public read leadership_service" on public.leadership_service for select using (true);
-create policy "Public read technical_artifacts" on public.technical_artifacts for select using (true);
+create policy "Public read profile_settings" on public.profile_settings for select to anon, authenticated using (true);
+create policy "Public read research_interests" on public.research_interests for select to anon, authenticated using (true);
+create policy "Public read publications" on public.publications for select to anon, authenticated using (true);
+create policy "Public read timeline_items" on public.timeline_items for select to anon, authenticated using (true);
+create policy "Public read honors_awards" on public.honors_awards for select to anon, authenticated using (true);
+create policy "Public read leadership_service" on public.leadership_service for select to anon, authenticated using (true);
+create policy "Public read technical_artifacts" on public.technical_artifacts for select to anon, authenticated using (true);
 
--- Authenticated Admin Write Policies (pair with disabled public signups + ADMIN_EMAIL check in Next.js)
-create policy "Admin write profile_settings" on public.profile_settings for all to authenticated using (true) with check (true);
-create policy "Admin write research_interests" on public.research_interests for all to authenticated using (true) with check (true);
-create policy "Admin write publications" on public.publications for all to authenticated using (true) with check (true);
-create policy "Admin write timeline_items" on public.timeline_items for all to authenticated using (true) with check (true);
-create policy "Admin write honors_awards" on public.honors_awards for all to authenticated using (true) with check (true);
-create policy "Admin write leadership_service" on public.leadership_service for all to authenticated using (true) with check (true);
-create policy "Admin write technical_artifacts" on public.technical_artifacts for all to authenticated using (true) with check (true);
+-- Single-Admin Write Policies scoped to verified admin email
+create policy "Admin insert profile_settings" on public.profile_settings for insert to authenticated with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin update profile_settings" on public.profile_settings for update to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com') with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin delete profile_settings" on public.profile_settings for delete to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
 
--- Contact Messages: anyone can submit; only authenticated admin can read/update/delete
-create policy "Public insert contact_messages" on public.contact_messages for insert with check (true);
-create policy "Admin manage contact_messages" on public.contact_messages for all to authenticated using (true) with check (true);
+create policy "Admin insert research_interests" on public.research_interests for insert to authenticated with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin update research_interests" on public.research_interests for update to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com') with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin delete research_interests" on public.research_interests for delete to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
 
--- Optional Storage Bucket for CV PDF & Portrait Image
+create policy "Admin insert publications" on public.publications for insert to authenticated with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin update publications" on public.publications for update to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com') with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin delete publications" on public.publications for delete to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+
+create policy "Admin insert timeline_items" on public.timeline_items for insert to authenticated with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin update timeline_items" on public.timeline_items for update to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com') with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin delete timeline_items" on public.timeline_items for delete to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+
+create policy "Admin insert honors_awards" on public.honors_awards for insert to authenticated with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin update honors_awards" on public.honors_awards for update to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com') with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin delete honors_awards" on public.honors_awards for delete to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+
+create policy "Admin insert leadership_service" on public.leadership_service for insert to authenticated with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin update leadership_service" on public.leadership_service for update to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com') with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin delete leadership_service" on public.leadership_service for delete to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+
+create policy "Admin insert technical_artifacts" on public.technical_artifacts for insert to authenticated with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin update technical_artifacts" on public.technical_artifacts for update to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com') with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin delete technical_artifacts" on public.technical_artifacts for delete to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+
+-- Contact Messages: validated public insert; single-admin select/update/delete
+create policy "Public insert contact_messages" on public.contact_messages for insert to anon, authenticated
+  with check (
+    char_length(trim(name)) >= 2
+    and char_length(trim(email)) >= 5
+    and char_length(trim(subject)) >= 3
+    and char_length(trim(message)) >= 10
+  );
+create policy "Admin select contact_messages" on public.contact_messages for select to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin update contact_messages" on public.contact_messages for update to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com') with check (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+create policy "Admin delete contact_messages" on public.contact_messages for delete to authenticated using (((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
+
+-- Storage Bucket for CV PDF & Portrait Image
 insert into storage.buckets (id, name, public)
 values ('portfolio-assets', 'portfolio-assets', true)
 on conflict (id) do nothing;
 
 create policy "Public read portfolio-assets"
-  on storage.objects for select
+  on storage.objects for select to anon, authenticated
   using (bucket_id = 'portfolio-assets');
 
 create policy "Admin upload portfolio-assets"
   on storage.objects for insert to authenticated
-  with check (bucket_id = 'portfolio-assets');
+  with check (bucket_id = 'portfolio-assets' and ((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
 
 create policy "Admin update portfolio-assets"
   on storage.objects for update to authenticated
-  using (bucket_id = 'portfolio-assets');
+  using (bucket_id = 'portfolio-assets' and ((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com')
+  with check (bucket_id = 'portfolio-assets' and ((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
 
 create policy "Admin delete portfolio-assets"
   on storage.objects for delete to authenticated
-  using (bucket_id = 'portfolio-assets');
+  using (bucket_id = 'portfolio-assets' and ((select auth.jwt()) ->> 'email') = 'ibrahimtanvir680@gmail.com');
