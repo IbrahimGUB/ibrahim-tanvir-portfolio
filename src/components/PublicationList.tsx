@@ -84,8 +84,8 @@ export const PublicationList: React.FC<PublicationListProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="flex shrink-0 items-center gap-1 rounded-md border border-hairline bg-paper p-1">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="flex max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-md border border-hairline bg-paper p-1">
               <button
                 type="button"
                 onClick={() => setSelectedYear('All')}
@@ -113,7 +113,7 @@ export const PublicationList: React.FC<PublicationListProps> = ({
               ))}
             </div>
 
-            <div className="flex shrink-0 items-center gap-1 rounded-md border border-hairline bg-paper p-1">
+            <div className="flex max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-md border border-hairline bg-paper p-1">
               {VENUE_FILTERS.map((venue) => (
                 <button
                   key={venue}

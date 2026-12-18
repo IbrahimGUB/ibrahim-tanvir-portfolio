@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { FileText, Lock, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -25,18 +25,24 @@ const NAV_ITEMS = [
 
 export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenCv, name }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
 
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (!el) return;
+
+    const headerHeight = barRef.current?.offsetHeight ?? 64;
+    const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight - 8);
+    window.scrollTo({ top: targetTop, behavior: 'smooth' });
   };
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-hairline bg-[var(--bg-nav)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-editorial items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <div
+        ref={barRef}
+        className="mx-auto flex max-w-editorial items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
+      >
         <a
           href="#about"
           onClick={(e) => {
@@ -111,7 +117,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenCv, name })
           <ThemeToggle />
           <button
             type="button"
-            onClick={onOpenCv}
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenCv();
+            }}
             className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-paper px-2.5 py-1.5 font-mono text-xs font-medium text-ink shadow-hairline"
           >
             <FileText className="h-3.5 w-3.5 text-teal-academic" />
@@ -120,6 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenCv, name })
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             className="inline-flex items-center justify-center rounded-md border border-hairline bg-paper p-1.5 text-ink"
           >
@@ -128,42 +138,39 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenCv, name })
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Dropdown Overlay (positioned outside flow so collapsing never interrupts scroll) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.18 }}
-            className="overflow-hidden border-t border-hairline bg-paper lg:hidden"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16 }}
+            className="absolute top-full right-0 left-0 z-50 border-t border-b border-hairline bg-paper shadow-card lg:hidden"
             aria-label="Mobile Navigation"
           >
             <div className="flex flex-col space-y-1 px-4 py-3">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <a
+                  <button
                     key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.id);
-                    }}
-                    className={`rounded-md px-3 py-2 text-sm ${
+                    type="button"
+                    onClick={() => handleNavClick(item.id)}
+                    className={`w-full rounded-md px-3 py-2.5 text-left text-sm transition-colors ${
                       isActive
                         ? 'bg-teal-soft font-medium text-teal-academic'
                         : 'text-slate-muted hover:bg-alabaster hover:text-ink'
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </button>
                 );
               })}
               <Link
                 href="/admin"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-xs text-slate-muted hover:bg-alabaster hover:text-ink"
+                className="inline-flex items-center gap-1.5 rounded-md px-3 py-2.5 font-mono text-xs text-slate-muted hover:bg-alabaster hover:text-ink"
               >
                 <Lock className="h-3.5 w-3.5" />
                 <span>Admin Dashboard</span>
